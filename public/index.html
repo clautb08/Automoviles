@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Módulo de Logística - Pedidos Online</title>
+  <script src="https://cdn.socket.io/4.5.0/socket.io.min.js" crossorigin="anonymous"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .pedido-box { border: 1px solid #333; padding: 12px; margin: 10px 0; border-radius: 5px; list-style-type: none; background-color: #fff; }
+  </style>
+</head>
+<body>
+  <h1>Notificaciones - Gestión de Logística</h1>
+  <input type="text" id="usuario" placeholder="Usuario" readonly>
+  
+  <h2>Pedidos de Automóviles Recibidos en Modo Sincrónico</h2>
+  <ul id="lista"></ul>
+
+  <script>
+    // Conexión al puerto 4001 del backend
+    const socket = io("http://localhost:4001");
+    
+    // Nos matriculamos bajo la identidad "logistica" 
+    const usuario = "logistica";
+    document.getElementById("usuario").value = usuario;
+    socket.emit("matriculado", usuario);
+
+    // Escuchamos el evento con los 4 campos exactos
+    socket.on("notificacion_logistica", (pedido) => {
+      const list = document.getElementById("lista");
+      const item = document.createElement("li");
+      item.className = "pedido-box";
+      item.id = `pedido-${pedido.numeroPedido}`;
+      
+      item.innerHTML = `
+        <strong> ¡Nuevo Pedido de Automóvil!</strong><br>
+        • Nro Pedido: ${pedido.numeroPedido}<br>
+        • Cliente: ${pedido.cliente}<br>
+        • Monto Total: $${pedido.montoTotal}<br>
+        • Fecha: ${new Date(pedido.fecha_registro).toLocaleTimeString()}<br><br>
+        <button onclick="fnConfirmarLectura('${pedido.numeroPedido}')">Marcar como Leído</button>
+      `;
+      list.prepend(item);
+    });
+
+    // Envía la confirmación por socket al servidor
+    function fnConfirmarLectura(numeroPedido) {
+      socket.emit("pedido_leido_logistica", { numeroPedido: numeroPedido });
+      
+      const box = document.getElementById(`pedido-${numeroPedido}`);
+      if (box) {
+        box.style.backgroundColor = "#d4edda";
+        box.innerHTML += "<p style='color:green; font-weight:bold;'>✓ Confirmado en MongoDB</p>";
+        box.querySelector("button").remove();
+      }
+    }
+  </script>
+</body>
+</html>

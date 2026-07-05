@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simulador de Pago QR</title>
+  <script src="https://cdn.socket.io/4.5.0/socket.io.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <h1> Pasarela de Pago - Adquisición de Automóvil</h1>
+  <input type="text" id="usuario" placeholder="Usuario" readonly>
+  <br><br>
+  
+  <div>
+    <img src="qr.jpg" alt="QR Code" style="width: 250px; border: 2px dashed #000; padding: 10px;">
+  </div>
+  
+  <h2>Estado de la Transacción:</h2>
+  <ul id="lista"></ul>
+
+  <script>
+    const socket = io("http://localhost:4001");
+    
+    // El cliente se matricula en la sala de pagos
+    const usuario = "cliente_pago";
+    document.getElementById("usuario").value = usuario;
+    socket.emit("matriculado", usuario);
+
+    // Escucha la confirmación del pago en tiempo real [cite: 19]
+    socket.on("nuevaNotificacion", (notificacion) => {
+      const list = document.getElementById("lista");
+      const item = document.createElement("li");
+      item.style.color = "green";
+      item.style.fontWeight = "bold";
+      item.textContent = `${notificacion.mensaje} (Pedido: ${notificacion.numeroPedido}) - [${new Date(notificacion.fecha_registro).toLocaleTimeString()}]`;
+      list.prepend(item);
+      
+      // Muestra el mensaje de alerta exigido indicando que el pago fue exitoso 
+      alert(`Mensaje de Confirmación: ${notificacion.mensaje}`);
+    });
+  </script>
+</body>
+</html>
