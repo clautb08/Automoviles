@@ -1,0 +1,109 @@
+{
+  "info": {
+    "_postman_id": "5998e15b-edba-498e-b75b-95dcda91043f",
+    "name": "NODE JS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "55415675",
+    "_collection_link": "https://go.postman.co/collection/55415675-5998e15b-edba-498e-b75b-95dcda91043f?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Modulo Notificación",
+      "item": [
+        {
+          "name": "generarTocken",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"alexis5999@gmail.com\",\r\n  \"password\": \"12345\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:4001/api/v1/seguridad/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "4001",
+              "path": [
+                "api",
+                "v1",
+                "seguridad",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "registrarPedido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{supabase_service_role_api_key_0mox}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"numeroPedido\": \"AUT-2026-001\",\r\n  \"cliente\": \"Jemsun Alexis Tamayo\",\r\n  \"montoTotal\": 20000,\r\n  \"automovil\": {\r\n    \"marca\": \"toyota\",\r\n    \"modelo\": \"yaris\",\r\n    \"tipo\": \"sedan\"\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:4001/api/v1/notificacion",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "4001",
+              "path": [
+                "api",
+                "v1",
+                "notificacion"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "pagoqr",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "QR",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "supabase_service_role_api_key_0mox",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_0iro",
+      "secret": true
+    }
+  ]
+}
